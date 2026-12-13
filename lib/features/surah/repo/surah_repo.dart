@@ -1,7 +1,13 @@
 import 'package:audioplayers/audioplayers.dart';
 
 class SurahRepo {
-  AudioPlayer audioPlayer = AudioPlayer();
+  static final SurahRepo _instance = SurahRepo._internal();
+
+  factory SurahRepo() => _instance;
+
+  SurahRepo._internal();
+
+  final AudioPlayer audioPlayer = AudioPlayer();
 
   Future<void> playAudio(String audioUrl) async {
     await audioPlayer.play(UrlSource(audioUrl));

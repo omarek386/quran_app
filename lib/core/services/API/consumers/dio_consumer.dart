@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import '../Errors/dio_error_cases.dart';
 import '../constants/api_endpoints.dart';
 import 'api_consumer.dart';
@@ -8,7 +9,11 @@ class DioConsumer extends ApiConsumer {
   Dio dio;
   DioConsumer({required this.dio}) {
     dio.options.baseUrl = ApiEndpoints.baseUrl;
-    dio.interceptors.add(LogInterceptor(responseBody: true, requestBody: true));
+    if (kDebugMode) {
+      dio.interceptors.add(
+        LogInterceptor(responseBody: true, requestBody: true),
+      );
+    }
   }
   @override
   Future<dynamic> delete(

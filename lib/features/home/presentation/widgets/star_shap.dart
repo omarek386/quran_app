@@ -47,7 +47,12 @@ class StarPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant StarPainter oldDelegate) {
+    return oldDelegate.color != color ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.points != points ||
+        oldDelegate.innerRadiusRatio != innerRadiusRatio;
+  }
 }
 
 class StarWithNumber extends StatelessWidget {

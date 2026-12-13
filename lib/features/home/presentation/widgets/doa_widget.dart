@@ -46,7 +46,7 @@ class DoaCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.3), // Soft shadow
+                  color: Colors.grey.withValues(alpha: 0.3), // Soft shadow
                   spreadRadius: 1,
                   blurRadius: 5,
                   offset: const Offset(0, 3),
