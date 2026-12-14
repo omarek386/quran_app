@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,50:396685,100:79ADAD&height=210&section=header&text=Quran%20App&fontSize=54&fontColor=FFFFFF&fontAlignY=38&desc=Flutter%20Quran%20Reader%20%26%20Ayah%20Audio%20Recitation%20Client&descAlignY=60&descSize=17&descColor=E6F1F1" alt="Quran App Header Banner" />
+<img width="100%" src="assets/banner.svg" alt="Quran App Header Banner" />
 
 <p>
   <img src="https://img.shields.io/badge/Flutter-%3E%3D3.27.0-396685?style=for-the-badge&logo=flutter&logoColor=FFFFFF&labelColor=21384A" alt="Flutter >=3.27.0" />
@@ -221,5 +221,5 @@ A detailed technical audit covering architecture, state management, audio playba
 ---
 
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,50:396685,100:79ADAD&height=100&section=footer" alt="Quran App Footer Banner" />
+  <img width="100%" src="assets/footer.svg" alt="Quran App Footer Banner" />
 </div>
