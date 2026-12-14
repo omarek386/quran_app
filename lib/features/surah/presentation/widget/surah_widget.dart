@@ -36,6 +36,7 @@ class SurahWidget extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Play ayah ${ayah.numberInSurah}',
                   onPressed: () {
                     SurahRepo().playAudio(ayah.audio);
                   },

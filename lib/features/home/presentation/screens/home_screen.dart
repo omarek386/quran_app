@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                             },
                             child: SurahCard(
                               ayatCount:
-                                  snapshot.data!.data.surahs[index].number,
+                                  snapshot.data!.data.surahs[index].ayahs.length,
                               nameArabic: snapshot.data!.data.surahs[index].name
                                   .substring(6),
                               nameEnglish:

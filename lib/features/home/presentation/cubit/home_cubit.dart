@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/core/services/API/constants/data_keys.dart';
@@ -20,7 +22,12 @@ class HomeCubit extends Cubit<HomeState> {
     );
     if (snapshot != null) {
       QuranData data = QuranData.fromJson(snapshot);
-      _homeRepo.getData(); // update Data
+      _homeRepo.getData().then<void>(
+        (_) {},
+        onError: (Object error, StackTrace stackTrace) {
+          log('Background Quran data refresh failed: $error');
+        },
+      );
       return data;
     } else {
       try {

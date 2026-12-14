@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,14 +18,23 @@ class SurahDetailScreen extends StatefulWidget {
 }
 
 class _SurahDetailScreenState extends State<SurahDetailScreen> {
+  StreamSubscription<void>? _playerCompleteSub;
+
   @override
   void initState() {
     super.initState();
     // audioPlayer controller
-    AudioPlayer audioPlayer = SurahRepo().audioPlayer;
-    audioPlayer.onPlayerComplete.listen((event) {
+    final AudioPlayer audioPlayer = SurahRepo().audioPlayer;
+    _playerCompleteSub = audioPlayer.onPlayerComplete.listen((event) {
       audioPlayer.stop();
     });
+  }
+
+  @override
+  void dispose() {
+    _playerCompleteSub?.cancel();
+    SurahRepo().stopAudio();
+    super.dispose();
   }
 
   @override
